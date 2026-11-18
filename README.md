@@ -2,137 +2,94 @@
 
 # GitHub README Generator
 
-**把项目 README 做成一份可以展示的作品。**
-
-<img src="assets/banner.webp" alt="GitHub README Generator — portfolio-grade README design for open source projects" width="100%">
+**為開源專案與 Monorepo 生成高信噪比的作品集級門戶頁面。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Node](https://img.shields.io/badge/Node.js-≥18-6b7c5e.svg)](https://nodejs.org)
-[![Skill](https://img.shields.io/badge/Codex_Skill-README_Design-c96442.svg)](#快速开始)
+[![Format: Standard-Readme](https://img.shields.io/badge/Format-Standard--Readme-brightgreen.svg)](https://github.com/standard-readme/standard-readme)
+[![Doc Architecture: Diátaxis](https://img.shields.io/badge/Docs-Diátaxis-orange.svg)](https://diataxis.fr/)
 
 </div>
 
 ---
 
-## 这是什么
+## 專案簡介
 
-GitHub README Generator 是一个 Agent Skill，用来把普通项目 README 升级成作品集级项目首页。
+GitHub README Generator 是一個專為開源專案首頁設計的 Agent Skill。
 
-它不会只替你填模板，而是先阅读项目，提炼背景、价值和使用路径，再生成克制的文案、作品级视觉资产和 GitHub 元信息建议。
+它拒絕樣板化的功能拼貼與裝飾性 Emoji 堆砌。Skill 在觸發時會主動分析專案原始碼與配置，識別專案型態（單一函式庫、Monorepo 多套件、CLI 基礎設施或全端應用），提煉核心價值主張與技術取捨，並依循 Standard-Readme 與 Diátaxis 架構規範，生成一份兼具 15 秒閱讀效率與作品集質感的開源門戶首頁。
 
----
+## 解決痛點
 
-## 为什么需要它
+許多具備優秀技術架構的專案，往往受困於以下問題：
 
-GitHub 项目就是开发者的作品集。README 是读者、招聘者、用户和 AI 搜索首先看到的页面。
+- **首頁資訊過載**：將所有 API 參數、配置設定與完整手冊硬塞入 README，讀者無法在 15 秒內理解價值與用途。
+- **視覺噪音干擾**：氾濫的 Emoji 裝飾、無效狀態徽章與社交名片，稀釋了工程師對核心技術的注意力。
+- **單一模板硬套**：使用相同格式處理單一函式庫與大型 Monorepo，導致子模組權責不清、跨包建置與啟動路徑模糊。
+- **缺乏客觀背書**：充滿主觀自誇的行銷辭彙，卻缺少技術取捨（Trade-offs）與效能數據支撐。
 
-很多项目明明有价值，却被冗长说明、小字截图、过度装饰和模板化功能列表削弱了第一印象。这个 Skill 的目标是反过来做：少说废话，放大重点，让项目自己的故事站出来。
+本工具針對上述問題反其道而行：少說廢話，以高信噪比的結構化排版呈現真實價值。
 
----
+## 方案對比與技術取捨
 
-## 你会得到什么
+| 比較維度 | 本 Skill 生成策略 | 傳統樣板生成器 | 一般 AI 對話生成 |
+|----------|-------------------|----------------|------------------|
+| 專案理解方式 | 深度讀取原始碼與依賴配置 | 僅依賴問答填空 (CLI Prompts) | 僅憑單次對話提示詞發揮 |
+| 排版視覺風格 | 嚴格純文字質感，零 Emoji | 預設包含大量圖示與 Emoji 裝飾 | 隨機夾雜裝飾符號與口號 |
+| 架構適用規模 | 支援單套件至多套件 Monorepo | 通常僅適用簡單單一專案 | 架構單一，難以處理複雜工作區 |
+| 深度文件策略 | 依 Diátaxis 四象限導引分流 | 全文堆疊在單一檔案內 | 缺乏文件目錄規劃意識 |
+| 外部依賴負擔 | 零外部依賴，純 Agent 邏輯 | 需安裝 CLI 或全域套件 | 無 |
 
-<img src="assets/features.webp" alt="Three outcomes: story, visual identity, and clean delivery" width="100%">
+## 核心優勢
 
----
+- **四大型態精準適配**：自動辨識單一函式庫、Monorepo 工作區、CLI/基礎設施或全端應用，匹配最適敘事結構。
+- **極度克制純文字排版**：全面禁用裝飾性 Emoji 與無用圖標，依賴嚴謹的標題層級與表格展現專業工程質感。
+- **Diátaxis 文件體系橋接**：在 README 建立門戶樞紐（Documentation Hub），將新手教學、任務指南、規格參考與原理解析引流至 `docs/`。
+- **客觀技術取捨呈現**：內建方案對比矩陣與基準測試（Benchmark）區塊，以客觀數據與邊界分析取代空洞口號。
+- **GitHub 搜尋與引用優化**：依照評分標準推薦 3 組動詞開頭的 Description，並篩選 7 至 9 個高價值 Topics。
 
-## 工作方式
+## 執行流程
 
-它先阅读项目，判断 README 应该是偏作品展示还是偏清晰文档；再提炼项目故事，生成正文、两张以内的视觉资产和 GitHub 元信息建议。
-
----
-
-## 快速开始
-
-安装后，在 Codex 中打开你的项目目录，然后直接说：
-
-```text
-帮我把这个项目的 README 做成作品集级项目首页
-```
-
-也可以指定视觉方式：
-
-```text
-用 Codex Image Gen 生成 README 封面，其余保持清晰信息图
-```
+當在 Agent 中觸發此 Skill 時，會依序執行 5 個標準階段：
 
 ```text
-生成一个极简文档型 README，不要重视觉
+Phase 0    專案閱讀與模式識別（掃描 package 配置、目錄與導出介面，識別專案型態）
+Phase 1    專案故事與定位提煉（萃取價值主張、目標受眾、核心承諾與技術取捨）
+Phase 2    README 模組化組裝（依型態組裝，嚴格無 Emoji 純文字質感）
+Phase 3    GitHub 元資訊建議（生成具備評分機制的 Description 與 Topics 推薦）
+Phase 4    驗證與交付（驗證排版節奏、相對路徑可信度與社群合約建議）
 ```
 
----
+## 快速開始
 
-## 安装
-
-```bash
-npx skills add https://github.com/geekjourneyx/readme-generator
-```
-
-如果需要使用 HTML 模板截图生成图片，请确认本地有 Node.js 和 Playwright：
-
-```bash
-node -v
-npm install
-npx playwright install chromium
-```
-
----
-
-## 视觉模式
-
-| 模式 | 适合项目 | 图片策略 |
-|------|----------|----------|
-| `portfolio` | 默认推荐，多数开源项目 | 封面可用 Codex Image Gen，说明图用大字海报 |
-| `clean-doc` | SDK、库、后端工具 | 少图，优先快速开始和示例 |
-| `visual-story` | AI 工具、设计工具、独立产品 | 更强视觉叙事和封面表现 |
-| `structured` | 需要流程、能力、对比图 | HTML/CSS 模板截图，保证文字准确 |
-
----
-
-## 生成内容
+本 Skill 遵循標準 Agent Skill 規範，可在各主流 AI 程式輔助與 Agent 環境（如 Codex、Claude Code、Cursor、Antigravity、OpenCode 等）的終端機或對話框中直接下達指令觸發：
 
 ```text
-project/
-├── README.md
-├── LICENSE
-└── assets/
-    ├── banner.webp
-    └── features.webp
+/readme-generator 幫我把這個專案的 README 做成作品集級專案首頁
 ```
 
-图片可以来自两条路线：
+### 常見調用情境
 
-- Codex Image Gen：适合封面、氛围图、作品集视觉。
-- HTML 截图模板：适合功能、流程、对比等需要文字准确的图。
+- **指定大型 Monorepo 門戶**：
+  ```text
+  /readme-generator 幫這個 Monorepo 生成包含子套件目錄與 Diátaxis 導航的首頁
+  ```
+- **精簡現有過長的 README**：
+  ```text
+  /readme-generator 優化我現有的 README，去除多餘裝飾並加入技術取捨表
+  ```
 
----
+## 專案結構
 
-## 设计标准
+```text
+readme-generator/
+├── SKILL.md                          # Agent 核心大腦、判斷邏輯與組裝規範
+├── README.md                         # 本專案說明首頁
+├── CHANGELOG.md                      # 版本變更紀錄
+├── LICENSE                           # MIT 授權條款
+└── references/                       # 參考規範目錄
+    └── seo-best-practices.md         # GitHub Description 與 Topics 推薦策略指南
+```
 
-这个 Skill 按 100 分 README 标准工作：
+## 授權條款
 
-| 维度 | 分值 |
-|------|------|
-| 15 秒理解项目价值 | 25 |
-| 讲清项目故事 | 20 |
-| 视觉像作品而不是说明书 | 20 |
-| 快速开始足够直接 | 15 |
-| 有可信产物展示 | 10 |
-| 克制、少噪音、不过度设计 | 10 |
-
----
-
-## 许可证
-
-[MIT](./LICENSE)
-
----
-
-## 关于作者
-
-| | |
-|:---|:---|
-| 个人主页 | [geekjourney.dev](https://geekjourney.dev) |
-| GitHub | [geekjourneyx](https://github.com/geekjourneyx) |
-| Twitter | [@seekjourney](https://x.com/seekjourney) |
-| 公众号 | 微信搜「极客杰尼」 |
+本專案採用 [MIT](./LICENSE) 授權條款。

@@ -1,531 +1,487 @@
 ---
 name: readme-generator
-description: 为 GitHub 项目生成作品集级 README.md。适用于「帮我写 README」「生成 README」「优化 README」「README 最佳实践」「项目首页」「开源说明」「README 信息图」「README 封面」「用 Codex Image Gen / gpt-image-2 生成 README 图片」等请求。输出包括克制的 README 叙事、最多两张高质量视觉资产、压缩后的图片、MIT 许可证、GitHub Description 和 Topics 推荐、推荐星级，以及可选 gh CLI 更新建议。重点是帮项目讲清自己的故事，并基于项目类型判断视觉强度，避免套模板、堆信息和过度设计。
+description: 為 GitHub 專案生成作品集級與大型開源專案級 README.md。吸收 Standard-Readme 規範與 Diátaxis 四象限文件架構，支援單一函式庫、Monorepo 多套件、CLI/系統基礎設施與全端應用。適用於「幫我寫 README」「生成 README」「優化 README」「大型專案文檔」「README 最佳實踐」「專案首頁」「開源說明」等請求。輸出包括克制的 README 敘事、Diátaxis 文件樞紐、對比矩陣、MIT 授權條款、GitHub Description 和 Topics 推薦、推薦星級，以及選用 gh CLI 更新建議。重點是幫專案講清自己的故事與定位，避免套模板、堆資訊和過度設計。全面使用繁體中文且嚴格不使用任何 Emoji。
 ---
 
 # GitHub README Generator
 
-README 是项目的第一张作品集页面。它不是说明书的目录，也不是功能清单的容器。它要在很短时间内回答三件事：
+README 是專案的第一張作品集頁面。它不是說明書的目錄，也不是功能清單的容器。它要在很短時間內回答三件事：
 
-1. 这是什么。
-2. 为什么值得看。
-3. 我怎么开始使用。
+1. 這是什麼。
+2. 為什麼值得看。
+3. 我怎麼開始使用。
 
-本 Skill 的目标是生成 **100 分 README 作品**：清楚、有审美、克制、可信，能让项目像一个完整作品一样被理解。
+本 Skill 的目標是生成 **100 分 README 作品**：清楚、有審美、克制、可信，能讓專案像一個完整作品一樣被理解。
 
 ---
 
 ## 第一性原理
 
-README 是信任入口和路径入口，不是完整文档。它应该帮助第一次打开仓库的人做出快速判断：
+README 是信任入口和路徑入口，不是完整文件。在大型開源專案（如 10k+ stars 或多套件 Monorepo）中，README 扮演的是**登陸門戶與導航樞紐（Routing Hub & Landing Page）**，而不是塞滿所有 API 規格的巨型文字百科。它應該幫助第一次打開儲存庫的人在 15 秒內做出精確判斷：
 
-1. 这个项目解决什么问题。
-2. 它适不适合我。
-3. 我是否能马上运行、安装或继续了解。
+1. 這個專案解決什麼問題（定位與價值）。
+2. 它適不適合我（能力邊界、方案對比與技術取捨）。
+3. 我是否能馬上執行、安裝或繼續深入了解（最短上手路徑與清晰的文件分流）。
 
-1w star 以上开源项目通常不是靠信息量取胜，而是靠清晰的首屏、直接的上手路径、可信的文档入口和克制的社区信息取胜。图片、徽章、作者信息和设计理念都只是辅助；一旦它们拖慢理解，就是噪音。
+大型成功專案的共同特徵：
+- **README 作為樞紐**：保持輕量、聚焦與高信噪比，將深層內容按 Diátaxis 架構分流至專門文件夾。
+- **漸進式揭露（Progressive Disclosure）**：頂層一句話定位與 3 步以內快速開始；中層架構與核心取捨；底層指引分流至子模組、深度手冊與社群規範。
+- **可信背書而非空話**：透過客觀對比表（Trade-off Matrix）、基準測試數據（Benchmark）與架構圖說話，不自誇。
 
-本 Skill 的核心取舍：README 先讲清项目，再做美化；视觉服务理解，不替代理解。
+本 Skill 的核心取捨：README 講清專案，結構排版服務理解，不替代理解。
 
 ---
 
-## 作品标准
+## 作品標準
 
-用下面的评分表约束所有输出：
+用下面的評分表約束所有輸出：
 
-| 维度 | 分值 | 判断标准 |
+| 維度 | 分值 | 判斷標準 |
 |------|------|----------|
-| 15 秒理解 | 25 | 首屏能看懂项目名、价值、适用对象 |
-| 项目故事 | 20 | 不是堆功能，而是讲清背景、动机和结果 |
-| 视觉表达 | 20 | 图片像作品，不像小字流程截图 |
-| 快速开始 | 15 | 安装和使用路径短、明确、可复制 |
-| 可信产物 | 10 | 展示真实输出、能力边界或结果 |
-| 克制降噪 | 10 | 去掉重复、口号、过度解释和装饰 |
+| 15 秒理解 | 25 | 首頁能看懂專案名、價值、定位與適用對象 |
+| 專案故事與取捨 | 20 | 講清背景痛點、核心結果，以及相較現有方案的客觀權衡 |
+| 排版與結構 | 20 | 結構清晰、段落節奏分明，善用表格與架構圖，無無用堆砌 |
+| 快速開始 | 15 | 安裝和使用路徑極短（≤ 3 步驟）、參數明確、可直接複製驗證 |
+| 可信產物與生態 | 10 | 展示真實輸出、測試覆蓋、Benchmark 或清晰的子模組導航 |
+| 克制降噪 | 10 | 嚴格純文字質感（無 Emoji）、去掉重複口號、過度解釋與社交堆飾 |
 
-低于 90 分的 README 不交付；先删噪音、放大重点、重排叙事。
+低於 90 分的 README 不交付；先刪噪音、放大重點、重排敘事。
 
-### 高星项目基线
+### 高星與大型專案基線
 
-默认向高星开源项目学习这些结构：
+向頂級開源專案學習這些核心結構：
 
-- 项目名 + 一句话价值主张。
-- 少量必要 badge，不堆状态装饰。
-- 快速开始或文档入口靠前。
-- 示例只在能降低上手成本时出现。
-- 贡献、社区、安全、许可证简洁清楚。
-- UI / 产品项目可放截图；库、SDK、基础设施项目少图或无图。
+- 專案名 + 一句話核心價值主張。
+- 少量必要狀態標籤（Build、Release/Version、License），拒絕裝飾性徽章牆。
+- 最短可執行上手範例靠前（30 秒內可在本機產生具體結果）。
+- 複雜專案提供高層級架構圖與模組導覽表。
+- 深度技術規格橋接至 Diátaxis 四象限文件體系（`docs/tutorials`, `docs/how-to`, `docs/reference`, `docs/explanation`）。
+- 貢獻、安全政策、版本發布與授權條款遵循開源社群標準合約（單獨關聯至 `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE` 等）。
 
-不要把 README 写成设计宣言、完整说明书、功能墙、社交名片或内部工作流报告。
-
----
-
-## 设计原则
-
-### 必须坚持
-
-- H1 必须是项目正式名称，紧跟一句价值主张。
-- README 开头先讲项目价值，再放安装细节。
-- 图片只表达一个重点，但应该承担项目名片功能：让读者一眼看到项目名和定位。
-- 默认最多两张图片：一张封面，一张核心能力或结果图。
-- GitHub 会缩小图片显示，图片里的主文案必须按海报字号设计。
-- 对功能的描述要具体，但不夸张；能用结果说明就不要自夸。
-- 对作者和许可证保持简洁，不做社交名片堆砌。
-
-### 必须避免
-
-- ASCII 艺术标题。
-- emoji 装饰标题或作者表格。
-- 大段“我们很专业”的空话。
-- 6 个以上小卡片堆在一张图里。
-- 流程图里塞满阶段、命令和小字说明。
-- 把第三张流程图当作默认产物；工作方式通常用正文讲更清楚。
-- 把 Image Gen 当作长文排版工具。
-- 把 README 写成完整产品手册；详细文档应放到 `docs/`。
+不要把 README 寫成設計宣言、完整說明書、功能牆、社交名片或內部工作流程報告。
 
 ---
 
-## 总体流程
+## 設計原則
+
+### 必須堅持
+
+- H1 必須是專案正式名稱，緊跟一句價值主張。
+- README 開頭先講專案價值，再放安裝細節。
+- 對功能的描述要具體，但不誇張；能用結果說明就不要自誇。
+- 對作者和授權條款保持簡潔，不做社交名片堆砌。
+
+### 必須避免
+
+- ASCII 藝術標題。
+- 任何 Emoji 或圖示/圖標裝飾（如 💡, 🎯, ✨, ⚙️, 🚀, 📁, 📜, 👥, 🤖, 🔌, 📦 等），全文必須保持純文字質感。
+- 大段「我們很專業」的空話。
+- 把 README 寫成完整產品手冊；詳細文件應放到 `docs/`。
+
+### 語言與圖示硬性規範 (Language & Emoji Policy)
+
+1. **語言約束**：生成之 README 與所有對外文件**預設全面使用繁體中文（Traditional Chinese）**，除非使用者明確要求其他語言。
+2. **圖示約束 (No Icons / No Emojis)**：**嚴禁使用任何 Emoji 或圖示/圖標符號**。包含標題 (H1-H6)、列表項目 (Bullet points)、按鈕標籤與正文段落，一律不得包含任何 Emoji 或 Unicode 符號裝飾。
+
+---
+
+## 整體流程
 
 ```
-Phase 0    项目阅读和模式识别
-Phase 1    项目故事提炼
-Phase 2    视觉生成方式选择
-Phase 3    作品级视觉资产生成
-Phase 4    README 组装
-Phase 5    GitHub 元信息建议
-Phase 6    验证和交付
+Phase 0    專案閱讀和模式識別
+Phase 1    專案故事與定位提煉
+Phase 2    README 組裝
+Phase 3    GitHub 元資訊建議
+Phase 4    驗證和交付
 ```
 
 ---
 
-## Phase 0: 项目阅读和模式识别
+## Phase 0: 專案閱讀和模式識別
 
-先读取项目，而不是直接写模板。
+先讀取專案，而不是直接寫模板。
 
-检查：
+檢查：
 
 ```bash
 ls
 find . -maxdepth 2 -type f | sed 's#^\./##' | sort | head -80
 ```
 
-优先读取：
+優先讀取：
 
 - `README.md`
-- `package.json` / `pyproject.toml` / `go.mod` / `Cargo.toml`
-- `docs/`
-- 主要入口文件
-- 示例、截图、演示文件
+- `package.json` / `pnpm-workspace.yaml` / `pyproject.toml` / `go.mod` / `Cargo.toml`
+- `docs/` 目錄結構
+- 主要入口檔案與導出介面
+- 範例、演示與測試案例
 
-判断场景和视觉预算：
+### 專案型態識別 (Project Archetypes)
 
-| 场景 | 判断方式 | 策略 | 图片上限 |
-|------|----------|------|----------|
-| 新建 README | 没有 README，或 README 很短 | 完整生成，但保持短路径 | 1-2 |
-| 升级 README | 已有 README，有有效内容 | 保留独特内容，重写结构和首屏 | 0-2 |
-| 作品集强化 | 用户强调审美、故事、展示 | 优先做叙事和封面表现 | 2 |
-| 纯文档模式 | SDK、库、后端工具、基础设施 | 少图，重安装、API、文档入口 | 0-1 |
-| UI / 产品展示 | 有界面、截图、demo、视觉结果 | 用真实结果或封面辅助理解 | 1-2 |
+大型開源專案依性質適用不同的敘事與架構策略：
 
-升级现有 README 时，不要删除用户已有的关键内容。先提取可保留内容，再重排。
+| 專案型態 | 識別特徵 | README 核心重心 |
+|----------|----------|-----------------|
+| 單一函式庫 / SDK | 單一 package 檔、大量 API 導出、輕量 CLI | 最小可重現範例 (MRE)、API 快速索引、效能 Benchmark、生態相容性 |
+| Monorepo 多套件 | 包含 `packages/`、`apps/`、workspaces 設定 | 頂層導航樞紐、子模組對照矩陣、Workspace 構建與子包單獨啟動指令、Changeset 發布機制 |
+| 系統服務 / CLI / 基礎設施 | Dockerfile、Compose、K8s 配置、守護行程、CLI 參數 | 前置依賴 (Prerequisites)、一鍵啟動指令、系統架構圖、核心設定檔說明、健康檢查 |
+| 全端產品 / 應用程式 | 前後端目錄分離、UI 元件、資料庫遷移腳本 | 核心價值與介面預覽、本機開發環境依賴、`.env` 配置、資料庫遷移與啟動流程 |
 
-### 降噪审查
+### 開源標準檔案合約 (Standard Repository Contract)
 
-写 README 前先标记哪些内容应外移或删除：
+大型專案切忌將所有資訊塞入 `README.md`。必須在專案根目錄做好職責劃分：
 
-| 内容 | 默认处理 |
-|------|----------|
-| 设计评分表、工作原则、内部方法论 | 放在 `SKILL.md` 或 `docs/`，不进 README |
-| 生成文件树、模板变量、脚本细节 | 只在用户需要开发文档时保留 |
-| 第三张流程图 | 删除，改成 2-4 行正文或简短列表 |
-| 过多社交链接 | 只留 GitHub / 主页等核心入口 |
-| 太泛的功能列表 | 合并成 3 个结果导向能力 |
-| 安装前的长背景 | 缩短，快速开始提前 |
+- `README.md`：專案門面、價值主張、快速開始、架構導覽、Diátaxis 文件樞紐。
+- `CONTRIBUTING.md`：開發環境架設、分支管理、測試規範、PR 與 Commit 規範（README 只需留簡短連結）。
+- `SECURITY.md`：漏洞通報通道與安全政策。
+- `CODE_OF_CONDUCT.md`：社群行為準則。
+- `CHANGELOG.md`：版本變更歷程與重大更動（Breaking Changes）。
+- `docs/`：依 Diátaxis 四象限體系（教學、指南、參考規格、架構解釋）承接深度內容。
 
----
+### 場景與策略
 
-## Phase 1: 项目故事提炼
-
-采集或推断 7 个字段：
-
-| 字段 | 说明 |
-|------|------|
-| `project_name` | 项目正式名称 |
-| `tagline` | 一句话价值主张，短、有判断 |
-| `origin` | 项目出现的背景：为什么需要它 |
-| `audience` | 谁会用它 |
-| `promise` | 它帮用户得到什么结果 |
-| `proof` | 真实能力、截图、输出、示例、指标 |
-| `start` | 最短上手路径 |
-
-不要问太多问题。能从项目里推断就直接推断；只有影响叙事准确性时才问用户。
-
-### 推荐叙事结构
-
-```
-项目名
-一句话价值主张
-视觉封面（按项目类型决定是否需要）
-
-这是什么
-为什么需要它
-你会得到什么
-快速开始
-示例或输出
-工作方式（正文，不默认配图）
-安装
-许可证
-作者
-```
-
-如果项目偏工具、库或基础设施，把“快速开始”提前到“为什么需要它”之后。README 的顺序要服务读者行动，不服务模板完整性。
-
----
-
-## Phase 2: 视觉生成方式选择
-
-README 图片有两类：
-
-1. **作品封面**：传达气质、主题、记忆点。
-2. **结构说明图**：传达步骤、能力、对比、流程。
-
-根据用户意图选择模式：
-
-| 模式 | 适用场景 | 图片策略 |
-|------|----------|----------|
-| `portfolio` | 默认推荐，适合需要展示完整作品感的项目 | 1 张封面 + 1 张核心能力图 |
-| `clean-doc` | SDK、库、后端工具、严肃基础设施 | 0-1 张图，优先快速开始和示例 |
-| `visual-story` | AI 工具、设计工具、独立产品、作品展示 | 最多 2 张图，Codex Image Gen 负责记忆点 |
-| `structured` | 用户明确要信息图、对比图、流程图 | 1-2 张 HTML/CSS 海报，保证文字准确 |
-
-默认先判断项目类型，不要强行套 `portfolio`。视觉资产生成优先级固定为：
-
-1. **Codex Image Gen Skill**：优先用 Codex 内置图片生成能力生成视觉资产。
-2. **轻量化**：README 展示图优先转成 WebP，再写入 README 引用路径。
-3. **HTML to PNG fallback**：只有当 Image Gen 不可用、输出不符合要求、或用户明确要求结构化精确文字时，才退化到 HTML/CSS 模板截图。
-
-不要把 HTML 截图当默认路径。它是可靠兜底，不是首选视觉方案。
-
----
-
-## Phase 3: 作品级视觉资产生成
-
-默认输出使用两个稳定文件名：
-
-```
-assets/banner.webp
-assets/features.webp
-```
-
-这样 README 引用路径稳定，不管图片来自 Codex Image Gen 还是 HTML 截图兜底。
-
-### 图片职责
-
-| 图片 | 目标 | 推荐方式 |
-|------|------|----------|
-| `banner.webp` | 项目名片，建立项目名、定位和记忆点 | Codex Image Gen 优先 |
-| `features.webp` | 核心能力、结果或必要流程的传播图 | Codex Image Gen 优先；文字精确时 HTML 兜底 |
-
-不要默认生成 `workflow.png` 或 `workflow.webp`。如果用户明确要求流程图，把流程内容合并进 `features.webp` 或放到正文，不新增第三张图。
-
-### 默认视觉风格
-
-所有 README 视觉资产默认采用同一套风格：
-
-```text
-黑底、极简、电影打光、高对比、大留白、低亮度、白/灰/暖金三色、高级杂志封面感。
-画面质感：极深黑背景 #050505，纸张颗粒，浅景深，体积雾，细窄轮廓光，局部金属质感。
-质量目标：出自 1w star 设计师水准作品。
-```
-
-设计约束：
-
-- 背景以 `#050505` 深黑为主。
-- 色彩只使用白、灰、暖金；不要引入彩虹渐变、紫蓝霓虹或高饱和装饰色。
-- 使用大留白和局部光，而不是堆元素。
-- 图片应该有少量高价值文字，承担传播和定位，不做长说明。
-- 文字越少越强：每张图只保留读者离开 README 后仍该记住的信息。
-- 不放段落、命令、表格、版本号堆叠和密集说明。
-
-### 项目名片文字策略
-
-默认使用「项目名片型图片」，不是纯氛围图。
-
-| 图片 | 推荐文字 | 上限 |
+| 場景 | 判斷方式 | 策略 |
 |------|----------|------|
-| `banner.webp` | 项目名 + 一句话定位 + 1-3 个短标签 | 18 个英文词或 28 个中文字 |
-| `features.webp` | 2-3 个结果短语，必要时加一个短标题 | 每个短语 2-5 个词 |
+| 新建 README | 沒有 README，或 README 很短 | 依專案型態完整生成，保持最短行動路徑 |
+| 升級 README | 已有 README，有有效內容 | 保留專案專有知識，重組為清晰的門戶樞紐 |
+| 重構大型專案 | 內容膨脹、超過數百行、資訊混雜 | 提煉出 15 秒核心，將深度細節外移至 Diátaxis 目錄與標準合約檔 |
 
-好文字应该像封面标题，不像说明书：
+升級現有 README 時，不要刪除使用者已有的關鍵內容。先提取可保留內容，再重排。
 
-- 项目名必须清楚，优先放在 `banner.webp`。
-- 定位句说结果，不说口号，例如 “Portfolio-grade README design for open source projects”。
-- 标签只放搜索和记忆价值最高的词，例如 `Story`、`Visual`、`Signal`。
-- 中文可以用，但要少；英文项目名、短英文标签通常更稳。
-- 如果 Image Gen 把文字写错，重试一次；仍不准确时，保留 Image Gen 视觉底图，用 HTML/CSS fallback 承载精确文字。
-- 不为了“全程 AI 生成”牺牲项目名和定位的准确性。
+### 降噪審查
 
-### 字号底线
+寫 README 前先標記哪些內容應外移或刪除：
 
-按 1920×1080 设计时：
-
-| 元素 | 最小字号 |
+| 內容 | 預設處理 |
 |------|----------|
-| 主标题 | 92px |
-| 中文主标题 | 80px |
-| 大卡标题 | 48px |
-| 正文说明 | 28px |
-| 辅助标签 | 22px |
-| 页脚 | 20px |
-
-不要使用 18px 以下文字。GitHub 缩放后会不可读。
-
-Codex Image Gen 产物只要求保持 16:9 和足够清晰，不要为了凑 `1920×1080` 而把好图强行重采样。README 展示图优先保存为 WebP；`1920×1080` 是 HTML to PNG fallback 的模板尺寸。
-
-### HTML to PNG fallback
-
-仅在 Image Gen 不可用、用户要求精确结构化文字、或 Image Gen 输出无法通过检查时使用：
-
-```bash
-node scripts/gen_infographic.mjs /tmp/readme-banner.html assets/banner.png 1920 1080
-node scripts/gen_infographic.mjs /tmp/readme-features.html assets/features.png 1920 1080
-node scripts/convert_webp_assets.mjs assets/banner.png assets/banner.webp assets/features.png assets/features.webp
-```
-
-模板来自：
-
-```
-templates/banner.html
-templates/features.html
-```
-
-模板变量：
-
-```
-{{PROJECT_NAME}}
-{{TAGLINE}}
-{{PRIMARY_COLOR}}
-{{CATEGORY}}
-{{PLATFORM}}
-{{LANGUAGE}}
-{{VERSION_INFO}}
-{{TECH_CARDS}}
-{{FEATURE_CARDS}}
-{{FEATURE_COUNT}}
-```
-
-卡片结构：
-
-- `{{TECH_CARDS}}` 用在封面右侧，建议 2-3 条，只放短标签和一句说明。
-- `{{FEATURE_CARDS}}` 只放 2-3 张大卡，第一张可加 `featured`。
-- 如果需要表达工作流程，用 `features.webp` 的 3 个结果阶段承载，不新增第三张图。
-
-### Codex Image Gen / gpt-image-2 方式
-
-默认优先调用 Codex 自带图片生成能力，不要在项目里临时硬编码 API 脚本。
-
-适合 Image Gen 的内容：
-
-- README 封面。
-- 产品氛围图。
-- 作品集视觉。
-- 抽象概念图。
-- 用现有图片做风格延展。
-
-不适合 Image Gen 的内容：
-
-- 精确流程图。
-- 大量中文文字或多段说明。
-- 命令、版本、表格。
-- 必须逐字准确的长文或 UI 图。
-
-推荐 prompt 结构：
-
-```text
-Use case: productivity-visual
-Asset type: GitHub README visual asset, 16:9
-Project: <project_name>
-Story: <origin + promise>
-Visual direction: black background, minimalist, cinematic lighting, high contrast, large negative space, low brightness, premium magazine cover
-Texture and lighting: #050505 deep black background, subtle paper grain, shallow depth of field, volumetric haze, thin rim light, selective metallic highlights
-Palette: white, gray, warm gold only
-Composition: one strong visual idea, restrained, spacious, no dense UI
-Quality bar: 10k-star designer portfolio quality
-Text policy: include only high-value name-card text. Use the exact project name, one short positioning line, and optional 1-3 short labels. No paragraphs, commands, tables, tiny captions, or decorative text.
-Avoid: emoji, clutter, fake interface text, tiny labels, generic gradients, bright neon, overdesigned dashboards
-```
-
-如果 Image Gen 不支持、无法调用、或输出出现错误文字/风格偏差，先用一个更短的文字 prompt 重试一次；如果仍不准，再退回 HTML to PNG 兜底流程承载精确文字。
-
-### 图片轻量化
-
-README 展示图片默认使用 WebP。WebP 通常比 PNG 更适合 README 加载；PNG 只作为 HTML 截图兜底的中间产物、透明图或需要无损保存时使用。
-
-默认命令：
-
-```bash
-npm run webp
-```
-
-如果项目没有 WebP 转换脚本，优先使用 `cwebp`、`sips` 或可用的轻量工具。不要为了转换引入重型依赖。无法转换时再保留 PNG，并说明原因。
-
-### 视觉检查
-
-每张图生成后检查：
-
-- 缩小到 GitHub README 显示宽度后仍能读。
-- 一张图只讲一个重点。
-- 没有小字堆叠。
-- 项目名和定位句一眼可见。
-- 图中文字没有拼写错误、乱码或伪文字。
-- 没有过度装饰。
-- 视觉风格和项目故事一致。
-- Image Gen 图没有错误文字或多余水印。
-- 压缩后图片仍然清晰，没有明显色带、噪点破坏或文字糊边。
+| 設計評分表、工作原則、內部方法論 | 放在 `SKILL.md` 或 `docs/`，不進 README |
+| 生成檔案樹、模板變數、腳本細節 | 只在使用者需要開發文件時保留 |
+| 過多社交連結 | 只留 GitHub / 主頁等核心入口 |
+| 太泛的功能列表 | 合併成 3 個結果導向能力 |
+| 安裝前的長背景 | 縮短，快速開始提前 |
 
 ---
 
-## Phase 4: README 组装
+## Phase 1: 專案故事與定位提煉
 
-默认结构：
+採集或推斷 9 個關鍵欄位：
+
+| 欄位 | 說明 |
+|------|------|
+| `project_name` | 專案正式名稱 |
+| `tagline` | 一句話價值主張，短、有判斷、無形容詞堆砌 |
+| `archetype` | 專案型態（單一函式庫/SDK、Monorepo、CLI/系統服務、全端應用） |
+| `origin` | 出現背景與痛點：為解決什麼具體問題而生 |
+| `audience` | 誰會用它，適用於哪些場景 |
+| `promise` | 幫使用者達成什麼明確結果 |
+| `tradeoffs` | 與替代方案的客觀差異、自身設計權衡與邊界 |
+| `proof` | 真實能力、最小可複製範例、Benchmark 數據或輸出成果 |
+| `start` | 最短上手路徑（≤ 3 個命令在本機跑起來） |
+
+不要問過多問題。能從專案程式碼與配置推斷就直接推斷；只有當架構邊界或商業定位不明確時才與使用者確認。
+
+---
+
+## Phase 2: README 組裝
+
+依專案型態選擇合適的組裝結構。全文嚴格保持**純文字質感，嚴禁使用任何 Emoji 或圖標**，全面使用繁體中文。
+
+### 結構 A：標準專案結構（函式庫、CLI、輕量應用）
 
 ```markdown
 <div align="center">
 
-# 项目名
+# 專案名稱
 
-**一句话价值主张**
-
-<img src="assets/banner.webp" alt="[项目名] — [价值主张]" width="100%">
+**一句話價值主張**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen.svg)]()
+[![Version](https://img.shields.io/badge/Version-1.0.0-informational.svg)]()
 
 </div>
 
 ---
 
-## 这是什么
+## 專案簡介
 
-[2-3 句话讲清项目、背景、结果。]
+[2-3 句話講清專案定位、解決的核心問題與最終成果。]
 
-## 为什么需要它
+## 核心優勢
 
-[讲真实问题，不列反模式清单。]
+- 優勢一：說明具體能力與實質價值。
+- 優勢二：說明具體能力與實質價值。
+- 優勢三：說明具體能力與實質價值。
 
-## 你会得到什么
+## 系統架構
 
-<img src="assets/features.webp" alt="[3 个核心能力]" width="100%">
+[2-4 行純文字講清運作流程，或以簡潔的文字/ASCII流程輔助說明。]
 
-## 工作方式
+## 快速開始
 
-[2-4 行讲清工作方式；不要默认再放第三张图。]
+### 前置需求
 
-## 快速开始
+- [列出必要環境與工具版本，如 Node.js >= 20, Python >= 3.11, Docker]
 
-[最短可执行路径。]
+### 安裝與執行
 
-## 安装
+```bash
+# 1. 複製專案
+git clone https://github.com/OWNER/REPO.git
+cd REPO
 
-[依赖和安装命令。]
+# 2. 安裝依賴
+pnpm install
 
-## 许可证
-
-[MIT](./LICENSE)
-
-## 关于作者
-
-[简洁作者信息。]
+# 3. 啟動服務
+pnpm dev
 ```
 
-规则：
+## 最小使用範例
 
-- 不要超过 3 个 badge，除非项目确实需要状态标识。
-- 不要在图片后重复同样的功能列表。
-- 不要把“设计原则”“项目结构”“生成内容”都塞进 README；只保留对读者有用的部分。
-- 不要默认放第三张 workflow 图；两张图已经足够承载作品感和核心信息。
-- 如果有详细说明，放到 `docs/`，README 只做入口。
+```typescript
+// 展示最精簡、可直接複製執行的調用代碼
+import { createClient } from "my-project";
+
+const client = createClient();
+const result = await client.execute();
+console.log(result);
+```
+
+## 文件導覽
+
+- [快速入門教學](./docs/tutorials/getting-started.md)
+- [實戰指南](./docs/how-to/deploy.md)
+- [API 規格參考](./docs/reference/api.md)
+- [架構設計原理](./docs/explanation/architecture.md)
+
+## 社群與貢獻
+
+請參閱 [貢獻指南](./CONTRIBUTING.md) 與 [行為準則](./CODE_OF_CONDUCT.md)。若發現安全漏洞，請參閱 [安全政策](./SECURITY.md)。
+
+## 授權條款
+
+本專案採用 [MIT 授權條款](./LICENSE)。
+```
 
 ---
 
-## Phase 5: GitHub 元信息推荐
+### 結構 B：大型專案與 Monorepo 結構（多套件、企業級基礎設施）
 
-Repository Description 和 Topics 是 GitHub 搜索、Trending 关联、AI 搜索引用和人工快速判断的入口。它们不是 README 内容，不要写进 `README.md`；只在最终回复里作为独立建议输出。
+```markdown
+<div align="center">
 
-### First-principles 目标
+# 專案名稱
 
-- **Description** 回答：这个项目为谁创造什么结果。
-- **Topics** 回答：这个项目应该被放进哪些搜索桶。
-- **推荐数量** 由信号质量决定，不追求多；高质量 7-9 个通常优于铺满 20 个。
-- **Trending / SEO / GEO** 三者平衡：既要覆盖热门搜索词，也要保持项目事实准确，方便 AI 引用。
+**一句話價值主張**
 
-### Description 生成规则
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![CI Status](https://img.shields.io/badge/CI-Passing-brightgreen.svg)]()
+[![Workspaces](https://img.shields.io/badge/Workspaces-pnpm-orange.svg)]()
 
-生成 3 个候选，并逐个打分：
+</div>
+
+---
+
+## 專案概覽
+
+[說明該儲存庫為整合型 Monorepo 還是分散式服務，容納哪些核心子系統，以及其背後的架構哲學。]
+
+## 工作區架構與套件目錄
+
+本儲存庫採用 Monorepo 結構管理，各套件的權責分工如下：
+
+| 目錄路徑 | 套件名稱 | 類型 | 說明 |
+|----------|----------|------|------|
+| `packages/core` | `@scope/core` | 核心函式庫 | 核心演算法與狀態引擎 |
+| `packages/cli` | `@scope/cli` | 命令列工具 | 開發者終端交互工具 |
+| `apps/web` | `web-portal` | 前端應用 | 使用者操作介面 |
+| `docs` | `documentation` | 文件網站 | Diátaxis 四象限文件庫 |
+
+## 核心架構與資料流
+
+[以簡明文字或拓撲流程說明核心模組互動關係，例如：Web Portal -> Core Engine -> Event Bus -> Storage]
+
+## 開發者快速上手
+
+### 1. 工作區初始化
+
+```bash
+git clone https://github.com/OWNER/REPO.git
+cd REPO
+pnpm install
+```
+
+### 2. 常見工作區指令
+
+```bash
+# 建置所有子套件
+pnpm build
+
+# 執行全域單元測試
+pnpm test
+
+# 單獨啟動特定應用（例如 Web 前端）
+pnpm --filter web-portal dev
+```
+
+## 技術方案對比與取捨
+
+| 維度 | 本專案 | 傳統方案 A | 替代方案 B |
+|------|--------|------------|------------|
+| 核心定位 | 輕量化無狀態架構 | 重型分散式叢集 | 本機單機工具 |
+| 記憶體開銷 | 極低 (< 50MB) | 高 (> 500MB) | 中等 (~150MB) |
+| 上手學習曲線 | 5 分鐘快速開始 | 需配置複雜叢集 | 簡易 |
+| 適用場景 | 高併發輕量任務 | 超大規模離線運算 | 單機開發調試 |
+
+## 文件導覽樞紐 (Diátaxis)
+
+我們將深入的技術文件分流至專屬目錄，方便讀者依需求查閱：
+
+- 入門教學 (Tutorials)：[新手 5 分鐘端到端實作](./docs/tutorials/first-steps.md)
+- 任務指南 (How-To)：[如何設定生產環境叢集](./docs/how-to/production-setup.md)
+- 規格參考 (Reference)：[CLI 指令與設定檔完整規範](./docs/reference/cli-options.md)
+- 設計解析 (Explanation)：[核心狀態機架構決策與邊界](./docs/explanation/state-machine.md)
+
+## 開發規範與版本發布
+
+- 貢獻指引：請詳閱 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+- 漏洞通報：請參閱 [SECURITY.md](./SECURITY.md)。
+- 版本策略：採用 Changesets 進行子套件獨立語意化版本管理（Semantic Versioning），變更紀錄詳見 [CHANGELOG.md](./CHANGELOG.md)。
+
+## 授權條款
+
+[MIT](./LICENSE)
+```
+
+---
+
+### 模組化增強元件規範
+
+如果專案有特殊深度需求，可按需將以下組件插入上述結構中：
+
+#### 1. 基準測試與效能驗證 (Benchmark / Performance)
+
+大型專案不寫空洞口號，用客觀測試數據背書：
+
+```markdown
+## 效能基準測試
+
+測試環境：Ubuntu 22.04 LTS, AMD EPYC 7763, 16 vCPU, 64GB RAM。
+
+| 處理情境 | 本專案延遲 (p99) | 吞吐量 (ops/sec) | 記憶體佔用 |
+|----------|------------------|------------------|------------|
+| 10k 併發事件寫入 | 4.2 ms | 125,000 | 85 MB |
+| 100k 向量索引檢索 | 11.8 ms | 48,000 | 310 MB |
+
+> 基準測試重現指令：`pnpm bench`
+```
+
+#### 2. 進階漸進式揭露折疊塊 (Details Block)
+
+當設定檔或相容性清單過長時，使用原生 HTML `<details>` 避免首頁資訊過載：
+
+```markdown
+<details>
+<summary>展開查看支援的環境相容性矩陣</summary>
+
+| 平台 / 執行環境 | 最低支援版本 | 驗證狀態 |
+|-----------------|--------------|----------|
+| Node.js | >= 18.0.0 | 已通過 CI 驗證 |
+| Bun | >= 1.0.0 | 已通過 CI 驗證 |
+| Deno | >= 1.35.0 | 實驗性支援 |
+
+</details>
+```
+
+---
+
+### 組裝守則
+
+- **徽章嚴控**：頂部 badge 不得超過 3-4 個（例如 License, CI, Version）。嚴禁無實質資訊的裝飾徽章。
+- **純文字原則**：標題、列表項目、表格一律不出現 Emoji，依靠嚴謹的版面節奏感展現專業。
+- **路徑可信度**：所有相對路徑（如 `./docs/...`, `./CONTRIBUTING.md`）必須為真實存在或即將建立的檔案，避免失效死連結。
+
+---
+
+## Phase 3: GitHub 元資訊建議
+
+Repository Description 和 Topics 是 GitHub 搜尋、Trending 關聯、AI 搜尋引用和人工快速判斷的入口。它們不是 README 內容，不要寫進 `README.md`；只在最終回覆裡作為獨立建議輸出。
+
+### First-principles 目標
+
+- **Description** 回答：這個專案為誰創造什麼結果。
+- **Topics** 回答：這個專案應該被放進哪些搜尋桶。
+- **推薦數量** 由訊號品質決定，不追求多；高品質 7-9 個通常優於鋪滿 20 個。
+- **Trending / SEO / GEO** 三者平衡：既要涵蓋熱門搜尋詞，也要保持專案事實準確，方便 AI 引用。
+
+### Description 生成規則
+
+生成 3 個候選，並逐個打分：
 
 ```text
 [Verb] [specific outcome] for [audience] — [1-3 precise keywords]
 ```
 
-硬约束：
+硬約束：
 
-- 英文优先，≤ 160 字符。
-- 动词开头：Design / Generate / Build / Create / Convert / Automate。
-- 包含项目最核心的 2-3 个关键词。
-- 不用 emoji、感叹号、营销形容词。
-- 不写无法从项目事实支撑的能力。
+- 英文優先，≤ 160 字元。
+- 動詞開頭：Design / Generate / Build / Create / Convert / Automate。
+- 包含專案最核心的 2-3 個關鍵字。
+- 不用 emoji、驚嘆號、行銷形容詞。
+- 不寫無法從專案事實支撐的能力。
 
-评分：
+評分：
 
-| 维度 | 分值 | 判断 |
+| 維度 | 分值 | 判斷 |
 |------|------|------|
-| 准确性 | 40 | 是否忠于项目真实能力 |
-| 搜索价值 | 25 | 是否覆盖 GitHub / Google 常搜词 |
+| 準確性 | 40 | 是否忠於專案真實能力 |
+| 搜尋價值 | 25 | 是否涵蓋 GitHub / Google 常搜尋詞 |
 | AI 可引用性 | 20 | 是否能被 ChatGPT / Claude / Perplexity 直接理解 |
-| 克制程度 | 15 | 是否没有夸张和废话 |
+| 克制程度 | 15 | 是否沒有誇張和廢話 |
 
-星级：
+星級：
 
-| 分数 | 星级 |
+| 分數 | 星級 |
 |------|------|
-| 90-100 | 5 星，推荐使用 |
-| 80-89 | 4 星，可用但可再精简 |
-| 70-79 | 3 星，只适合备选 |
-| < 70 | 不推荐 |
+| 90-100 | 5 星，推薦使用 |
+| 80-89 | 4 星，可用但可再精簡 |
+| 70-79 | 3 星，只適合備選 |
+| < 70 | 不推薦 |
 
-### Topics 生成规则
+### Topics 生成規則
 
-先建立候选池，再筛选最终推荐。
+先建立候選池，再篩選最終推薦。
 
-候选来源：
+候選來源：
 
-- 项目类型：`agent-skill`, `cli-tool`, `developer-tools`, `documentation`
-- 核心技术：`nodejs`, `playwright`, `codex`, `image-generation`
-- 应用领域：`readme`, `github-readme`, `open-source`, `portfolio`
-- 当前趋势：AI agent、image generation、developer tooling、documentation automation
-- 项目实际文件和 README 叙事中出现的关键词
+- 專案類型：`agent-skill`, `cli-tool`, `developer-tools`, `documentation`
+- 應用領域：`readme`, `github-readme`, `open-source`, `portfolio`
+- 當前趨勢：AI agent、developer tooling、documentation automation
+- 專案實際檔案和 README 敘事中出現的關鍵字
 
-筛选规则：
+篩選規則：
 
-- 推荐 7-9 个，不超过 10 个，除非项目确实横跨多个明确领域。
-- Topic 必须小写，只用字母、数字和 hyphen。
-- 删除太泛的词：`software`, `tool`, `app`, `github`, `project`, `ai`。
-- 删除重复词：`readme` 和 `github-readme` 可以共存；`open-source` 和 `opensource` 只留一个。
-- 不为追热门添加不真实 topic。
+- 推薦 7-9 個，不超過 10 個，除非專案確實橫跨多個明確領域。
+- Topic 必須小寫，只用字母、數字和 hyphen。
+- 刪除太泛的詞：`software`, `tool`, `app`, `github`, `project`, `ai`。
+- 刪除重複詞：`readme` 和 `github-readme` 可以共存；`open-source` 和 `opensource` 只留一個。
+- 不為追熱門添加不真實 topic。
 
-每个 topic 给出星级和理由：
+每個 topic 給出星級和理由：
 
-| 星级 | 含义 |
+| 星級 | 含義 |
 |------|------|
-| 5 星 | 强相关、高搜索价值、应加入 |
-| 4 星 | 相关且有发现价值，可加入 |
-| 3 星 | 有一定关系，但不够核心 |
-| 2 星 | 相关性弱，通常不推荐 |
+| 5 星 | 強相關、高搜尋價值、應加入 |
+| 4 星 | 相關且有發現價值，可加入 |
+| 3 星 | 有一定關係，但不夠核心 |
+| 2 星 | 相關性弱，通常不推薦 |
 | 1 星 | 噪音，不加入 |
 
-输出格式：
+輸出格式：
 
 ```text
-GitHub Description 推荐：
+GitHub Description 推薦：
 
 1. ★★★★★ <description>
    理由：...
@@ -533,32 +489,31 @@ GitHub Description 推荐：
 2. ★★★★☆ <description>
    理由：...
 
-最终推荐：<description>
+最終推薦：<description>
 
-GitHub Topics 推荐：
+GitHub Topics 推薦：
 
 加入：
-- ★★★★★ github-readme — 精准描述项目用途
-- ★★★★★ agent-skill — 符合项目形态
-- ★★★★☆ image-generation — 当项目支持 Image Gen 时加入
+- ★★★★★ github-readme — 精準描述專案用途
+- ★★★★★ agent-skill — 符合專案形態
 
-不建议加入：
-- ★★☆☆☆ ai — 太泛，搜索噪音大
-- ★★☆☆☆ github — 太泛，不能帮助分类
+不建議加入：
+- ★★☆☆☆ ai — 太泛，搜尋噪音大
+- ★★☆☆☆ github — 太泛，不能幫助分類
 ```
 
-### 可选 gh CLI 更新
+### 選用 gh CLI 更新
 
-如果用户安装了 `gh`，当前目录已经是 Git 仓库，并且能解析 GitHub remote，可以建议用户让 Agent 用 `gh repo edit` 更新。不要擅自更新；必须先给出将执行的内容并等待用户确认。
+如果使用者安裝了 `gh`，當前目錄已經是 Git 儲存庫，並且能解析 GitHub remote，可以建議使用者讓 Agent 用 `gh repo edit` 更新。不要擅自更新；必須先給出將執行的內容並等待使用者確認。
 
-检查：
+檢查：
 
 ```bash
 gh --version
 git remote -v
 ```
 
-建议命令格式：
+建議命令格式：
 
 ```bash
 gh repo edit OWNER/REPO \
@@ -568,43 +523,45 @@ gh repo edit OWNER/REPO \
   --add-topic topic-three
 ```
 
-如果需要替换旧 topics，先读取当前 topics，再只移除明确不推荐的项：
+如果需要替換舊 topics，先讀取當前 topics，再只移除明確不推薦的項目：
 
 ```bash
 gh repo view OWNER/REPO --json description,repositoryTopics
 gh repo edit OWNER/REPO --remove-topic old-topic --add-topic new-topic
 ```
 
-### 说明：git 不能更新仓库元信息
+### 說明：git 不能更新儲存庫元資訊
 
-`git` 命令不能修改 GitHub 仓库的 Description 或 Topics。原因：Description 和 Topics 是 GitHub 平台元信息，不是 Git 仓库里的 commit、branch、tag 或 remote 配置。
+`git` 命令不能修改 GitHub 儲存庫的 Description 或 Topics。原因：Description 和 Topics 是 GitHub 平台元資訊，不是 Git 儲存庫裡的 commit、branch、tag 或 remote 設定。
 
-`git remote -v` 只能用来识别 `OWNER/REPO`，不能用来更新元信息。
+`git remote -v` 只能用來識別 `OWNER/REPO`，不能用來更新元資訊。
 
-如果没有 `gh`，只给出推荐值，让用户到 GitHub 页面手动更新；不要提供复杂备选命令。
+如果沒有 `gh`，只給出推薦值，讓使用者到 GitHub 頁面手動更新；不要提供複雜備選命令。
 
-不要用 README 文件保存这些推荐；它们属于交付时对用户的操作建议。
+不要用 README 檔案保存這些推薦；它們屬於交付時對使用者的操作建議。
 
 ---
 
-## Phase 6: 验证和交付
+## Phase 4: 驗證和交付
 
-交付前必须验证：
+交付前必須驗證：
 
 ```bash
-node --version
-npm run showcase
-file assets/banner.webp assets/features.webp
 git status --short
 ```
 
-如果改了模板或实际图片，必须重新生成 WebP 并打开检查。
+檢查清單：
+- 格式純淨度：全文絕無任何 Emoji 或圖標符號裝飾，全繁體中文輸出。
+- 連結有效性：README 中引用的相對路徑（如 `./docs/...`, `./CONTRIBUTING.md`, `./LICENSE`）皆為可信且清晰的入口。
+- 15 秒閱讀動線：H1 名稱、一句話價值主張、快速上手與架構導覽順序符合讀者行動認知。
 
-最终汇报只说清楚：
+若為大型專案或 Monorepo，在最終回覆中除交付 README.md 外，亦可建議使用者建立對應之社群合約檔案（如 `CONTRIBUTING.md`、`SECURITY.md`、Diátaxis `docs/` 目錄骨架）。
 
-- 改了什么。
-- 结果怎样。
-- 哪些验证跑过。
-- 是否还有需要用户决定的点。
+最終回覆只說清楚：
 
-不要把实现细节和冗长过程写给用户。
+- 改了什麼。
+- 結果怎樣。
+- 哪些驗證跑過。
+- 是否還有需要使用者決定的點。
+
+不要把實現細節和冗長過程寫給使用者。

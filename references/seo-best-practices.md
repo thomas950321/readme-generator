@@ -1,77 +1,77 @@
-# SEO / GEO 最佳实践
+# SEO / GEO 最佳實踐
 
-## GitHub Repository Description（≤ 160 字符）
+## GitHub Repository Description（≤ 160 字元）
 
-这是 Google 搜索结果里显示的摘要，也是 AI（ChatGPT/Perplexity/Gemini）引用项目时的描述来源。
+這是 Google 搜尋結果裡顯示的摘要，也是 AI（ChatGPT/Perplexity/Gemini）引用專案時的描述來源。
 
-**格式模板：**
+**格式範本：**
 ```
-[动词短语：功能描述] — [技术关键词1], [技术关键词2]. [可选：一个差异化说明]
+[動詞短語：功能描述] — [技術關鍵字1], [技術關鍵字2]. [可選：一個差異化說明]
 ```
 
-**示例（好）：**
+**範例（好）：**
 ```
 Generate beautifully typeset travel guidebook PDFs with parallel AI research agents and Playwright export
 AI agent skill for creating professional travel itinerary books from natural language trip descriptions
 ```
 
-**示例（差）：**
+**範例（差）：**
 ```
 🚀 Amazing travel tool that makes your trips AWESOME!!
-一个很强大的旅行工具
+一個很強大的旅行工具
 ```
 
-规则：
-1. 英文优先（国际受众更广）
-2. 动词开头（Generate/Build/Create/Convert/Automate）
-3. 包含核心技术名词（作为 SEO 关键词）
-4. 不用 emoji，不用感叹号，不说「very good」「amazing」
-5. 描述「做什么」而不是「有多好」
+規則：
+1. 英文優先（國際受眾更廣）
+2. 動詞開頭（Generate/Build/Create/Convert/Automate）
+3. 包含核心技術名詞（作為 SEO 關鍵字）
+4. 不用 emoji，不用驚嘆號，不說「very good」「amazing」
+5. 描述「做什麼」而不是「有多好」
 
 ---
 
-## GitHub Topics（7-10 个）
+## GitHub Topics（7-10 個）
 
-Topics 直接影响 GitHub 搜索排名和 Explore 推荐。
+Topics 直接影響 GitHub 搜尋排名和 Explore 推薦。
 
-**分类策略：**
+**分類策略：**
 
-| 类别 | 数量 | 示例 |
+| 類別 | 數量 | 範例 |
 |------|------|------|
-| 技术栈 | 2-3 | `nodejs`, `python`, `typescript` |
+| 技術棧 | 2-3 | `nodejs`, `python`, `typescript` |
 | 框架/工具 | 2-3 | `playwright`, `claude`, `react` |
-| 应用领域 | 2-3 | `travel`, `pdf-generation`, `automation` |
-| 项目类型 | 1-2 | `agent-skill`, `cli-tool`, `library` |
+| 應用領域 | 2-3 | `travel`, `pdf-generation`, `automation` |
+| 專案類型 | 1-2 | `agent-skill`, `cli-tool`, `library` |
 
 **避免：**
-- 太宽泛：`software`, `tool`, `project`, `github`
-- 重复信息：如果 description 里有 `nodejs`，topics 里可以省略
-- 超过 10 个：质量比数量重要
+- 太寬泛：`software`, `tool`, `project`, `github`
+- 重複資訊：如果 description 裡有 `nodejs`，topics 裡可以省略
+- 超過 10 個：品質比數量重要
 
 ---
 
-## README H1 标题 SEO
+## README H1 標題 SEO
 
-H1 是爬虫权重最高的信号。
+H1 是爬蟲權重最高的訊號。
 
 ```markdown
 # Travel Guidebook
 ```
 
-规则：
-- 必须是项目的正式名称（和仓库名一致或接近）
-- 不在 H1 里塞关键词（Google 会降权）
-- H1 之后的 blockquote 或 **bold** 标语可以包含自然关键词
+規則：
+- 必須是專案的正式名稱（和倉庫名一致或接近）
+- 不在 H1 裡塞關鍵字（Google 會降權）
+- H1 之後的 blockquote 或 **bold** 標語可以包含自然關鍵字
 
 ---
 
-## GEO（生成式引擎优化）
+## GEO（生成式引擎優化）
 
-AI 搜索引擎（ChatGPT/Perplexity/Claude）引用 README 时，优先选择：
+AI 搜尋引擎（ChatGPT/Perplexity/Claude）引用 README 時，優先選擇：
 
-1. **结构清晰**：有明确的 H2 章节标题
-2. **数据具体**：有具体数字（「5 分钟内生成」「支持 30+ 页」）
-3. **代码示例**：有可执行的命令示例
-4. **对比说明**：说明与其他方案的区别（「不是模板填充，而是...」）
+1. **結構清晰**：有明確的 H2 章節標題
+2. **數據具體**：有具體數字（「5 分鐘內生成」「支援 30+ 頁」）
+3. **程式碼範例**：有可執行的命令範例
+4. **對比說明**：說明與其他方案的區別（「不是樣板填充，而是...」）
 
-在 README 开头的「这是什么」章节，用 1-2 句话精确描述项目，这段话很可能被 AI 直接引用。
+在 README 開頭的「這是什麼」章節，用 1-2 句話精確描述專案，這段話很可能被 AI 直接引用。

@@ -4,28 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project follows semantic versioning.
 
-## [Unreleased]
+## [2.0.0] - 2026-11-18
 
 ### Added
-
-- Added Codex Image Gen-first visual asset rules with compressed image output before README embedding.
-- Added dependency-free PNG recompression script and wired it into the showcase asset generation flow.
-- Added first-principles README guidance based on high-star open source project patterns.
-- Added visual-budget and noise-audit rules so the Skill can choose between portfolio, clean documentation, and structured README modes.
-- Added project name-card image guidance so README visuals carry the project name, positioning line, and a few high-signal labels.
-- Added WebP conversion for README showcase assets.
+- Standard-Readme specification compliance for predictable, uniform landing page layouts.
+- Diátaxis four-quadrant documentation hub integration (`tutorials`, `how-to`, `reference`, `explanation`).
+- Multi-archetype project support: Single Library/SDK, Monorepo Workspaces, CLI/Infrastructure, and Full-Stack Apps.
+- Objective Trade-offs & Comparison Matrix template to showcase positioning and technical boundaries.
+- Benchmark and performance metrics template for credible, data-backed evidence.
+- Cross-platform support for major AI Agent environments (Codex, Claude Code, Cursor, Antigravity, OpenCode).
 
 ### Changed
-
-- Updated HTML-to-PNG fallback templates to match the black, cinematic, high-contrast magazine-cover visual direction.
-- Reduced the default README visual set from three images to two: `banner.png` and `features.png`.
-- Replaced the separate workflow image with concise README prose.
-- Regenerated `assets/banner.png` and `assets/features.png` with Codex Image Gen instead of HTML-to-PNG screenshots.
-- Switched README showcase assets from PNG to WebP for lighter loading.
+- Shifted root README focus from monolithic catch-all manual to high-signal Routing Hub and landing portal.
+- Enforced strict pure-text aesthetic: 100% Traditional Chinese and zero-emoji/zero-icon policy.
+- Simplified execution pipeline to a clean 5-phase agent workflow (Phase 0 to Phase 4).
 
 ### Removed
-
-- Removed `assets/workflow.png` and `templates/workflow.html` from the default showcase flow.
+- Removed heavyweight image-rendering dependencies (Playwright, WebP/PNG scripts, and HTML banner templates).
+- Removed external Archify diagram engine to achieve zero external dependencies.
 
 ## [1.1.0] - 2026-06-02
 
