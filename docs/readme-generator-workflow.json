@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "README Generator 工作流程",
+    "animation": "trace",
+    "visual_preset": "blueprint",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    { "id": "user", "label": "使用者介面" },
+    { "id": "agent", "label": "Agent Skill 邏輯" },
+    { "id": "tools", "label": "內部工具 (Archify)" }
+  ],
+  "phases": [
+    { "id": "input", "label": "解析與準備", "fromCol": 0, "toCol": 1 },
+    { "id": "process", "label": "提煉與生成", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "output", "label": "驗證與交付", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["user_req", "phase0", "phase05", "phase1", "phase2", "phase4"],
+  "nodes": [
+    { "id": "user_req", "lane": "user", "col": 0, "type": "external", "label": "使用者", "sublabel": "提出轉換 README 請求", "width": 132 },
+    { "id": "phase0", "lane": "agent", "col": 1, "type": "backend", "label": "Phase 0", "sublabel": "專案閱讀與模式識別", "width": 132 },
+    { "id": "phase05", "lane": "agent", "col": 2, "type": "backend", "label": "Phase 0.5", "sublabel": "架構圖適配性評估", "width": 132 },
+    { "id": "archify", "lane": "tools", "col": 2, "type": "database", "label": "Archify 工具", "sublabel": "生成架構圖與 HTML", "width": 132 },
+    { "id": "phase1", "lane": "agent", "col": 3, "type": "backend", "label": "Phase 1", "sublabel": "提煉專案故事", "width": 132 },
+    { "id": "phase2", "lane": "agent", "col": 4, "type": "backend", "label": "Phase 2", "sublabel": "README 組裝", "width": 132 },
+    { "id": "phase4", "lane": "agent", "col": 5, "type": "backend", "label": "Phase 4", "sublabel": "驗證與交付", "width": 132 },
+    { "id": "meta_suggest", "lane": "tools", "col": 5, "type": "cloud", "label": "Phase 3", "sublabel": "GitHub 元資訊建議", "width": 132 }
+  ],
+  "edges": [
+    { "id": "req-to-p0", "from": "user_req", "to": "phase0", "variant": "default" },
+    { "id": "p0-to-p05", "from": "phase0", "to": "phase05", "variant": "default" },
+    { "id": "p05-to-archify", "from": "phase05", "to": "archify", "label": "若適合", "variant": "emphasis" },
+    { "id": "archify-to-p1", "from": "archify", "to": "phase1", "label": "返回圖檔", "variant": "dashed", "route": "auto" },
+    { "id": "p05-to-p1", "from": "phase05", "to": "phase1", "label": "若不適合", "variant": "default" },
+    { "id": "p1-to-p2", "from": "phase1", "to": "phase2", "variant": "default" },
+    { "id": "p2-to-p4", "from": "phase2", "to": "phase4", "variant": "default" },
+    { "id": "p2-to-meta", "from": "phase2", "to": "meta_suggest", "variant": "dashed", "role": "branch" }
+  ]
+}

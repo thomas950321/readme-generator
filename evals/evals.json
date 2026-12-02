@@ -1,0 +1,41 @@
+{
+  "skill_name": "readme-generator",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "single-library-ts",
+      "prompt": "幫這個 TypeScript SDK 專案生成一份專業的 README.md，包含安裝、最小範例與授權資訊。",
+      "files": [],
+      "assertions": [
+        "Uses Traditional Chinese by default",
+        "Contains zero emoji or Unicode icon characters",
+        "Includes H1 project name and one-line value proposition",
+        "Quick start has 3 or fewer setup steps",
+        "Outputs GitHub Description and Topics recommendations separately from README.md"
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "monorepo-diataxis",
+      "prompt": "我們這個專案有 packages/core、packages/cli 跟 apps/web，請幫我重構根目錄 README.md，讓它變成清楚的導航樞紐。",
+      "files": [],
+      "assertions": [
+        "Uses Monorepo structure (Structure B) with workspace package table",
+        "Includes Diátaxis documentation hub links",
+        "Includes objective trade-off comparison table",
+        "Contains zero emoji or decorative badge walls (<= 4 badges)"
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "cli-infra-mermaid",
+      "prompt": "這是一個分散式任務排程服務，有 API Server、Redis Queue 跟 Worker，幫我寫開源說明並附上系統架構圖。",
+      "files": [],
+      "assertions": [
+        "Uses Mermaid syntax for the system architecture diagram without external archify dependency",
+        "Includes prerequisites and quick start commands",
+        "Passes scripts/lint_readme.py with 0 errors"
+      ]
+    }
+  ]
+}
