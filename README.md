@@ -2,10 +2,11 @@
 
 # GitHub README Generator
 
-**將開源專案的 README 升級為作品集級首頁。**
+**為開源專案與 Monorepo 生成高信噪比、作品集級的 README 門戶首頁。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Skill](https://img.shields.io/badge/Antigravity_Skill-README_Design-c96442.svg)](#快速開始)
+[![Format: Standard-Readme](https://img.shields.io/badge/Format-Standard--Readme-brightgreen.svg)](https://github.com/standard-readme/standard-readme)
+[![Docs: Diátaxis](https://img.shields.io/badge/Docs-Diátaxis-orange.svg)](https://diataxis.fr/)
 
 </div>
 
@@ -13,71 +14,70 @@
 
 ## 專案簡介
 
-GitHub README Generator 是一個專門設計來優化開源專案首頁的 Agent Skill。
-
-它拒絕樣板化的功能清單與過度裝飾的排版。它會主動閱讀專案原始碼，提煉專案背景、價值主張與使用路徑，並透過嚴格的降噪設計標準，生成一份能讓專案像「完整作品」般被快速理解的 README 檔案。
-
-## 解決痛點
-
-許多深具價值的專案，經常被冗長的說明、堆砌的 Badge、意義不明的 Emoji，以及像說明書般生硬的結構給埋沒。讀者往往無法在前 15 秒內理解「這是什麼」與「能帶來什麼價值」。這個工具反其道而行：少說廢話，放大核心重點。
+GitHub README Generator 是一個專為開發者與開源專案設計的 Agent Skill。它會主動閱讀專案原始碼與設定檔，識別專案型態（單一函式庫、Monorepo 多套件、CLI／基礎設施或全端應用），提煉價值主張與技術取捨，並依循 Standard-Readme 與 Diátaxis 架構規範，產出能在 15 秒內建立信任感與上手路徑的純文字 README。
 
 ## 核心優勢
 
-- **提煉專案故事**：從原始碼中萃取出背景、動機與結果，用精煉的語言說服讀者。
-- **極度克制降噪**：嚴格禁止 Emoji 與無用圖標，將注意力完全保留給文字與核心流程。
-- **內建架構視覺化**：自帶 `archify` 引擎，若評估專案邏輯複雜，會自動生成高質感的互動式系統架構圖，取代生硬的文字解釋。
+- **四大型態精準適配**：自動判斷單一函式庫、Monorepo 工作區、系統服務／CLI 或全端應用，切換對應敘事結構與 Diátaxis 文件分流。
+- **純文字高信噪比與自動檢查**：嚴禁 Emoji 與裝飾性徽章牆，並內建 `lint_readme.py` 自動驗證 H1 標題、徽章數量上限與相對路徑有效性。
+- **GitHub SEO／GEO 元資訊推薦**：針對 Repository Description（≤ 160 字元）與 7–9 個高價值 Topics 提供星級評分建議，並支援以 `gh` CLI 確認後更新。
 
 ## 運作原理
 
-當觸發此 Skill 時，AI Agent 會執行一系列的工作流：先掃描專案並判斷是否適合生成架構圖，接著提煉專案的價值主張，最終組裝出符合 100 分標準的純淨版 README 內容。
+觸發技能後，Agent 會依序執行五個階段，並在架構圖能明顯降低理解成本時以輕量 Mermaid 語法呈現：
 
-### 內部工作流程
-
-![內部工作流程圖](./docs/architecture.svg)
-> [查看可互動式工作流程圖](./docs/architecture.html)
+```mermaid
+flowchart LR
+    P0["Phase 0: 閱讀原始碼與識別型態"] --> P05["Phase 0.5: 評估 Mermaid 架構圖"]
+    P05 --> P1["Phase 1: 提煉 9 項專案故事欄位"]
+    P1 --> P2["Phase 2: 依模板組裝 README"]
+    P2 --> P3["Phase 3: 產出 GitHub 元資訊建議"]
+    P3 --> P4["Phase 4: 執行 lint_readme.py 驗證"]
+```
 
 ## 快速開始
 
-在 Antigravity 終端機或輸入框中，直接對 Agent 下達指令：
+### 前置需求
 
-```text
-幫我把這個專案的 README 做成作品集級專案首頁
-```
+- 支援 Agent Skills（`SKILL.md`）的 AI 開發環境（如 Antigravity、Claude Code、Cursor 或 OpenCode）
+- Python 3.10 以上版本（用於執行本地檢查腳本）
 
-您可以進一步指定風格要求，例如：
-
-```text
-生成一個極簡文件型 README，不要重視覺
-```
-
-## 安裝與建置
-
-若要在您的本機環境或設定中加入此 Skill：
+### 安裝與執行
 
 ```bash
-npx skills add https://github.com/geekjourneyx/readme-generator
+# 1. 下載技能倉庫
+git clone https://github.com/thomas950321/readme-generator.git
+
+# 2. 複製至全域技能目錄（以 Antigravity 為例）
+cp -r readme-generator ~/.gemini/config/skills/readme-generator
+
+# 3. 驗證產出之 README 是否符合純文字與連結規範
+python ~/.gemini/config/skills/readme-generator/scripts/lint_readme.py ./README.md
 ```
 
-*(註：架構圖生成依賴內部的 `archify` 套件，所有依賴已打包，無需額外安裝外部依賴。)*
+安裝完成後，直接在對話中輸入需求即可觸發：
 
-## 專案結構
+```text
+幫我為這個專案生成作品集級的 README.md
+```
+
+## 參考文件與專案結構
 
 ```text
 readme-generator/
-├── README.md               # 您正在閱讀的作品集級首頁
-├── SKILL.md                # Agent 的核心大腦與判斷邏輯
-├── docs/                   # 包含自動生成的 JSON 架構定義與 HTML
-└── archify/                # 內建的架構圖生成工具包
+├── SKILL.md                          # 核心工作流與設計規範
+├── references/
+│   ├── templates.md                  # 標準專案與 Monorepo 組裝模板
+│   ├── github-metadata.md            # Description / Topics 評分與 gh CLI 指引
+│   └── seo-best-practices.md         # GitHub SEO 與 AI 搜尋引用（GEO）規範
+├── scripts/
+│   └── lint_readme.py                # 自動檢查無 Emoji、Badge 上限與相對路徑
+└── evals/
+    └── evals.json                    # 代表性場景測試集
 ```
 
-## 致謝
-
-本專案的架構圖生成能力，深度整合並使用了開源專案 [tt-a1i/archify](https://github.com/tt-a1i/archify) 的核心引擎。特別感謝該專案提供的高品質軟體架構視覺化方案。
+深入規範請參閱 [組裝模板](./references/templates.md)、[GitHub 元資訊規範](./references/github-metadata.md) 與 [SEO / GEO 最佳實踐](./references/seo-best-practices.md)。
 
 ## 授權條款
 
-本專案採用 [MIT](./LICENSE) 授權條款。
-
-## 維運與交接說明
-
-本 Skill 內部已自帶 `archify` 套件以支援架構圖生成，切勿隨意刪除 `archify/` 目錄。如需擴充架構圖的樣式，請直接更新內建的 JSON Schemas。
+本專案採用 [MIT 授權條款](./LICENSE)。
